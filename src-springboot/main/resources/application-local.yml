@@ -1,0 +1,23 @@
+youmeng:
+  jdbc:
+    host: localhost
+    port: 3306
+    database: youmeng
+    username: root
+    password: f30e199ca59943ac9958604116e2
+
+  redis:
+    host: localhost
+    password: a2257c1631d348b88c8e1556b7b6
+    pool:
+      max-active: 8
+      max-idle: 8
+      min-idle: 1
+      max-wait: 300
+
+  jwt:
+    secret: "youmeng-youmeng-youmeng-youmeng-youmeng-123456"
+    duration: 1800_000_000
+
+  webclient:
+    base-url: http://localhost:2024

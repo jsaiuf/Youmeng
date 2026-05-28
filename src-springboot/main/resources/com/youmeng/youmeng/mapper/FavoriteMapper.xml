@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.youmeng.youmeng.mapper.FavoriteMapper">
+    <insert id="add">
+        insert into favorite(user_id, favorite_id, type)
+        values (#{userId}, #{favoriteId}, 1)
+    </insert>
+
+    <delete id="delete">
+        delete
+        from favorite
+        where id = #{id}
+          and user_id = #{userId}
+    </delete>
+
+    <select id="getFavoriteIds" resultType="com.youmeng.youmeng.domain.vo.FavoriteIdTypeVO">
+        select favorite_id, type
+        from favorite
+        where user_id = #{userId}
+    </select>
+
+    <select id="getByUserIdAndFavoriteId" resultType="java.lang.Long">
+        select id
+        from favorite
+        where user_id = #{userId}
+          and favorite_id = #{favoriteId}
+          and type = #{type}
+        limit 1
+    </select>
+</mapper>

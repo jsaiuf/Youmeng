@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: youmeng
+  profiles:
+    active: remote
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${youmeng.jdbc.host}:${youmeng.jdbc.port}/${youmeng.jdbc.database}?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    username: ${youmeng.jdbc.username}
+    password: ${youmeng.jdbc.password}
+
+  data:
+    redis:
+      host: ${youmeng.redis.host}
+      password: ${youmeng.redis.password}
+      lettuce:
+        pool:
+          max-active: ${youmeng.redis.pool.max-active}
+          max-idle: ${youmeng.redis.pool.max-idle}
+          min-idle: ${youmeng.redis.pool.min-idle}
+          max-wait: ${youmeng.redis.pool.max-wait}
+
+mybatis:
+  # mapper 配置文件
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.youmeng.youmeng.domain.po
+  configuration:
+    # 开启驼峰命名
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    org.springframework.ai: debug # AI对话的日志级别
+    com.youmeng.youmeng: debug # 本项目的日志级别
+
+youmeng:
+  jwt:
+    secret: ${youmeng.jwt.secret}
+    duration: ${youmeng.jwt.duration}
+  webclient:
+    base-url: ${youmeng.webclient.base-url}

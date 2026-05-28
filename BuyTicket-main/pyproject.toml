@@ -1,0 +1,13 @@
+[project]
+name = "buyticket-main"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "drissionpage>=4.1.1.2",
+    "fastapi>=0.136.1",
+    "playwright>=1.60.0",
+    "pypinyin>=0.55.0",
+    "uvicorn>=0.47.0",
+]
